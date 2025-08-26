@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+{% extends "base.html" %}
+{% block title %}Level Me - Login{% endblock %}
+
+{% block content %}
+		<!-- Header -->
+			<header id="header">
+				<div class="inner">
+					<a href="{{ url_for('home') }}" class="logo">introspect</a>
+					<nav id="nav">
+						<a href="{{ url_for('home') }}">Home</a>
+						<a href="../login">Login/Signup</a>
+                        <a href="{{ url_for('adminsignup') }}">Admin SignUp</a>
+					</nav>
+				</div>
+			</header>
+			<a href="#menu" class="navPanelToggle"><span class="fa fa-bars"></span></a>
+
+
+
+<div id="layoutAuthentication">
+    <div id="layoutAuthentication_content">
+        <main>
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-5">
+                        <div class="card shadow-lg border-0 rounded-lg mt-5">
+                            <div class="card-header"><h3 class="text-center font-weight-light my-4">Upload Face Image</h3></div>
+                            <div class="card-body">
+                                <form method="POST" action="" enctype="multipart/form-data">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                                    {{  form.hidden_tag()  }}
+                                    <div class="form-group">
+                                      {{  form.picture.label()  }}
+                                      {{  form.picture(class="form-control-file")  }}
+                                      {% if form.picture.errors %}
+                                          {% for error in form.picture.errors %}
+                                          <span class="text-danger">{{ error }}</span></br>
+                                          {% endfor %}
+                                      {% endif %}
+                                    </div>
+                                    <div class="form-group mt-4 mb-0">
+                                        {{  form.submit(class="btn btn-primary")  }}
+                                    </div>
+                                </form>
+                            </div>
+                            <div class="card-footer text-center">
+                                <div class="small"><a href="../register">Need an account? Sign up!</a></div>
+                                <div class="small"><a href="{{ url_for('forgetpassword') }}">Forget Password</a></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+{% endblock %}<script async src='/cdn-cgi/bm/cv/669835187/api.js'></script><script type="text/javascript">(function(){window['__CF$cv$params']={r:'6d5b4242bc03d9c0',m:'UvdvxPguyQJC4Q_EjAIKHztd32h9FpJu4NOYJ9uftoc-1643551565-0-Abj2Yk9ON5FXp1vAwzTTGO82IzpWZGUctucT/cNXbp5GXpY1DsdcsCpAMn5PPTaQIp6FfbJOPQ0eZ/W1gNbecCmB8jOksaIUYbG9OFsVlqQ7YvAMMIOwi6s0fyusS9pUX71aE8k7H5yg6okwCOCxW7hk0lLmuh2YDrSA/I+wK3Jmc9TxM0ZWV+iQ/6d7pyWYz666+/oigbOI6/vy8vqEnoY=',s:[0x9f15c8249b,0xc23a4f029c],}})();</script>

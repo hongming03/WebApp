@@ -1,0 +1,20 @@
+      {% from "includes/_formHelper.html" import render_field %}
+
+<br><br><br>
+      <div class="container-fluid">
+<form method="POST" action="">
+    <div class="form-group">
+      <label class="bmd-label-floating">
+        {{ render_field(form.question, class="form-control") }}
+        </label>
+    </div>
+    <div class="form-group">
+      <label class="bmd-label-floating">
+        {{ render_field(form.answer, class="form-control") }}
+      </label>
+    </div>
+  <label class="button-submit-float">
+    <input type="submit" value="Submit" class="btn btn-primary"/>
+  </label>
+</form>
+</div>
